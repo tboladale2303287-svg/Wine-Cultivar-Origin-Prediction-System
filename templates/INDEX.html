@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wine Cultivar Prediction</title>
+</head>
+<body>
+    <h2>Enter Wine Features</h2>
+    <form action="/predict" method="post">
+        Alcohol: <input type="text" name="alcohol"><br>
+        Malic Acid: <input type="text" name="malic_acid"><br>
+        Magnesium: <input type="text" name="magnesium"><br>
+        Flavanoids: <input type="text" name="flavanoids"><br>
+        Color Intensity: <input type="text" name="color_intensity"><br>
+        Proline: <input type="text" name="proline"><br>
+        <input type="submit" value="Predict">
+    </form>
+    <h3>{{ prediction_text }}</h3>
+</body>
+</html>
