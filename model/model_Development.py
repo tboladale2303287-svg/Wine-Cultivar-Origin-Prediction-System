@@ -11,7 +11,7 @@ wine = load_wine()
 df = pd.DataFrame(wine.data, columns=wine.feature_names)
 df['cultivar'] = wine.target
 
-# Check for missing values
+# Check for missing values (Wine dataset usually has none)
 print(df.isnull().sum())
 df.fillna(df.mean(), inplace=True)
 
@@ -34,7 +34,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train)
 
-# Evaluate
+# Evaluate model
 y_pred = model.predict(X_test)
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print("Precision (macro):", precision_score(y_test, y_pred, average='macro'))
@@ -45,8 +45,6 @@ print("\nClassification Report:\n", classification_report(y_test, y_pred))
 # Save model
 joblib.dump(model, "wine_cultivar_model.pkl")
 
-# Load model back
+# Load model back and test prediction
 loaded_model = joblib.load("wine_cultivar_model.pkl")
-
-# Example prediction
 print("Reloaded model prediction:", loaded_model.predict(X_test[:5]))
